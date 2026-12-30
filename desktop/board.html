@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+<title>GPTXDS · 智能体工作台</title><link rel="stylesheet" href="style.css">
+<body>
+<aside><header><b class="logo">✳</b><strong>GPTXDS</strong></header>
+<button id="add" class="primary">＋　添加 Agent</button>
+<h4>会话列表</h4><nav></nav><footer>⌘ / Ctrl + 1–9　切换<br>⌘ / Ctrl + Enter　发送<br>⌘ / Ctrl + Shift + O　弹出</footer></aside>
+<main>
+<header class="bar"><strong id="heading">多智能体工作台</strong><small id="stats"></small><select id="jump" aria-label="切换 Agent"></select><div id="layout">
+<button data-n="1">单栏</button><button data-n="2">双栏</button><button data-n="4">四格</button></div><button id="quick">＋</button></header>
+<div id="grid"></div>
+</main>
+<dialog><form id="settings">
+<header><strong>Agent 配置</strong><button type="button" id="close">✕</button></header>
+<label>名称<input id="label" required placeholder="例如 Codex · 代码审查"></label>
+<label>项目目录<div class="row"><input required id="cwd" placeholder="绝对路径"><button type="button" id="pick">选择</button></div></label>
+<label>ACP 可执行程序<input required id="command" placeholder="例如 opencode 或可执行文件完整路径"></label>
+<label>启动参数（JSON 数组）<input id="args" required value='["acp"]'></label>
+<p>仅连接可信的本地程序。它会继承当前环境并可访问本机文件。启动参数以明文保存，请勿填写密钥。</p>
+<button class="primary">保存配置</button></form></dialog>
+<template id="panel"><article>
+<header><b class="avatar"></b><div class="name"><strong></strong><small></small></div><span></span>
+<button data-op="pop" title="独立窗口">↗</button><button data-op="remove" title="移除配置">×</button><button data-op="edit" title="配置">⚙</button><button data-op="toggle"></button></header>
+<div class="feed"></div><div class="permit"></div>
+<form class="composer"><textarea rows="2" placeholder="输入任务，Ctrl / ⌘ + Enter 发送"></textarea><button class="primary">发送</button></form>
+</article></template>
+<script type="module" src="board.js"></script></body></html>

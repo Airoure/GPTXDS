@@ -1,0 +1,27 @@
+{
+  "name": "gptxds",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "electron .",
+    "setup": "node setup.js",
+    "mcp": "node mcp.js",
+    "web": "node server.js",
+    "pack": "electron-packager . GPTXDS --out=out --overwrite --ignore=^/out"
+  },
+  "dependencies": {
+    "@agentclientprotocol/sdk": "^0.29.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electron/packager": "^19.1.1",
+    "electron": "^40.10.6"
+  },
+  "main": "desktop/main.js",
+  "version": "0.1.0"
+}
